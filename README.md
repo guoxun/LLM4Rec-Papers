@@ -1,6 +1,8 @@
-# LLM4Rec 必读论文解读：One系列 & 工业精排
+# LLM4Rec 必读论文解读：从 One系列 & 工业精排到 2026 生成式运营期与 Agentic RecSys
 
-快手 **One系列**端到端生成式推荐 + 相关工业推荐论文解读，同步自知乎专栏 [@GuoXun](https://www.zhihu.com/people/guo-xun-16)。
+快手 **One系列**端到端生成式推荐 + **工业精排 Scaling**（RankMixer / HiRank）+ **2026 下半年大厂生成式推荐运营期与 Agentic RecSys 前沿**解读，同步自知乎专栏 [@GuoXun](https://www.zhihu.com/people/guo-xun-16) · 公众号 **机器学习与商业智能前沿**。
+
+> **最近更新（2026.12）**：新增 2026 H2（06–12 月）大厂前沿——四条工业落地路线（腾讯 TGR / Meta LIGE-GR & GCR `2612.25623` / 快手 GR4AD-X / 淘宝 UGR / 微信 WeSearch SID 分叉）、淘宝 HiRank、长序列与 Serving 栈协同设计（ECHO / SPAR / Meta Axia & Andromeda / TensorRT-LLM），以及 Agentic RecSys 综述（MARS / YouTube Self-Evolving / 抖音 STEPS / 快手 EvoRec & MAPS / τ-Rec）。
 
 ---
 
@@ -115,11 +117,22 @@ NTP 预训练只能学历史分布，无法超越过去推荐系统的天花板�
 | [OneSug](llm4rec/OneSug.md) | [AAAI 2026](https://arxiv.org/abs/2506.06233) | 2025/2026 | 电商 Query 推荐，业界首个全量 Gen 系统，延迟 -43.2% |
 | [OneSearch](llm4rec/OneSearch.md) | [2509.03236](https://arxiv.org/abs/2509.03236) | 2025.09 | 电商商品搜索，搜索与推荐统一生成框架 |
 
-### 工业精排 Scaling（抖音）
+### 工业精排 Scaling 与统一排序（抖音 / 淘宝）
 
 | 论文 | arXiv | 时间 | 一句话概括 |
 |------|-------|------|-----------|
-| [RankMixer](llm4rec/RankMixer.md) | [2507.15551](https://arxiv.org/abs/2507.15551) | 2025.07 | 判别式精排的 Scaling 方案，MFU 从 4.5% → 45%，1B 参数全量部署 |
+| [RankMixer](llm4rec/RankMixer.md) | [2507.15551](https://arxiv.org/abs/2507.15551) | 2025.07 | 判别式精排的 Scaling 方案，MFU 从 4.5% → 45%，1B 参数全量部署（抖音） |
+| [HiRank](llm4rec/HiRank.md) | [2610.35318](https://arxiv.org/abs/2610.35318) | 2026.10 | 打破「先编码后交互」单向管道，序列↔记忆↔交互闭环 + 有效秩 High-Rank Attention + 用户-物品解耦，299M 换淘宝首页 GMV +2.86% |
+
+### 2026 下半年业界前沿专题（06–12 月）
+
+> 2026 H2 行业从「架构首秀」全面进入「**部署后运营期 + 路线分叉 + Serving 降本 + Agentic 化**」。完整深度梳理见以下三份专题文档：
+
+| 专题文档 | 覆盖范围 | 核心论文与系统 |
+|---|---|---|
+| [2026 生成式推荐：四条工业路线与 SID 分叉](llm4rec/TGR_and_Industrial_Routes_2026.md) | 2026.08–2026.12 | 腾讯 **TGR** (`2609.00986`)、Meta **LIGE-GR** (`2609.18148`) & **GCR** (`2612.25623`)、淘宝 **UGR** (`2610.39426`)、快手 **GR4AD-X** (`2610.38378`)、拍立淘 **MMSearch 2.0** (`2610.36958`)、Pinterest **PinGER** (`2610.33435`)、微信 **WeSearch** (`2611.00530` 弃用固定层级 SID) |
+| [Agentic RecSys 2026 前沿综述](llm4rec/Agentic_RecSys_2026.md) | 2026.02–2026.11 | **ARS Roadmap** (`2607.04433`)、Meta **MARS** (`2605.14401`)、**Shape Your Feed** (`2608.06632`)、YouTube **Self-Evolving** (`2602.10226`)、抖音 **STEPS** (`2608.01949`)、快手 **EvoRec** (`2611.01977`) & **MAPS** (`2610.25748`)、腾讯 **TGR-EvoDAG** (`2610.32326`)、**OneReason** (`2606.06260`)、**τ-Rec** (`2606.10156`)、淘宝 **E-GenRM** (`2611.03008`)、**RecToolBench** (`2609.30717`) |
+| [2026 H2 前沿速查：长序列 · Serving 栈 · 监管](llm4rec/Frontier_2026H2_Digest.md) | 2026.09–2026.12 | 快手 **ECHO** (`2610.28569`)、优酷 **SPAR** (`2610.27898`)、腾讯 **KuaFu** (`2609.31045`)、字节 **USDB** (`2611.02440`)、Meta **Axia** (`2611.05643`) & **Andromeda**、NVIDIA **HSTU** / Spotify **TensorRT-LLM**、欧盟 DSA 调查 |
 
 ---
 
@@ -157,6 +170,16 @@ RankMixer：约 45%
 | RankMixer (抖音) | 活跃天数 | +0.3% | 数千万用户级 |
 | RankMixer (抖音) | App 使用时长 | +1.08% | Feed 推荐 |
 | RankMixer (抖音广告) | ADVV | +3.90% | 广告收入价值 |
+| HiRank (淘宝首页) | 单用户 GMV / 订单 | +2.86% / +2.27% | 299M 参数，7 天 A/B |
+| UGR (淘宝) | 成交 / GMV / 核心 IPV | +3.29% / +2.10% / +1.76% | 首次在生成式排序中统一推荐分与广告价值 |
+| GR4AD-X (快手广告) | 广告收入 | +3.07% | 已上线 GR4AD 存量运营再挖增量 |
+| MMSearch 2.0 (拍立淘) | 成交 / GMV | +27.04% / +8.94% | 多模态图+文直出商品 SID |
+| WeSearch (微信) | CTR / 检索成本 / 延迟 | +0.68% / -41% / -19ms | 簇召回 + 簇内原子排序，弃用固定层级 SID |
+| TGR (腾讯) | CTR / 广告收入 / 冷启动转化 | +3.57% / +1.71% / +13.09% | GenRank(CCFormer) + GenRec + 离线推理注入 |
+| LIGE-GR (Meta) | Reels / FB Video 时长 | +1.14% / +0.72% | 平滑演进 listwise 生成+评估 |
+| KuaFu (腾讯) | 平台 GMV / 单卡吞吐 | +1.37%（10个月）/ +350% | 长序列压缩，省 190 GPU |
+| STEPS (抖音推送) | DAU / 关推送率 / 算力 | +0.2843% / -1.9089% / -79.42% | 十亿级用户时机决策 Agent |
+| EvoRec / MAPS (快手) | 广告收入 / ARPU | +4.6%（高意图 +14.5%）/ +9.85% | 动态反思树策略进化 / 广告素材四 Agent 闭环 |
 
 ---
 
@@ -242,7 +265,11 @@ RankMixer（抖音）的 Scaling：
 | **难点** | 工程复杂，需重构整个链路 | Scaling 收益有上限（召回仍是瓶颈）|
 | **适合场景** | 底层架构重构、新业务 | 现有系统迭代优化 |
 
-**两条路线不是非此即彼**：一个成熟的推荐系统可以同时在不同阶段采用两种思路。
+**两条路线不是非此即彼**：到 2026 下半年，大厂已进一步演进为**四条工业路线**（推倒重建 · 平滑演进 · 全漏斗逐层统一 · 离线 LLM 特征融合），并在两大维度形成新格局：
+- **方法论分叉**：层级 Semantic ID 不再是唯一解——微信 `WeSearch` 用「簇召回 + 簇内原子排序」跑出全量正收益，与快手/淘宝 SID 路线形成对照；
+- **工程收敛**：**推理全面离线化**（离线思考，在线执行）+ **Serving 栈软硬协同**（TensorRT-LLM / GPU KV-cache / Request-level 批处理解耦）成为生成式推荐经济性的决胜点。
+
+详见 [2026 生成式推荐：四条工业路线与 SID 分叉](llm4rec/TGR_and_Industrial_Routes_2026.md)。
 
 ---
 
@@ -262,6 +289,12 @@ RankMixer（抖音）的 Scaling：
 
 重点读：RankMixer（判别式 Scaling） + OneRec Technical Report（理解生成式方向）
 
+### 如果你想快速掌握 2026 下半年业界前沿
+
+1. 先读 [2026 生成式推荐：四条工业路线与 SID 分叉](llm4rec/TGR_and_Industrial_Routes_2026.md)（看懂路线选型、运营期增量与 SID 分叉）
+2. 再读 [HiRank](llm4rec/HiRank.md)（看懂后 RankMixer 时代的统一排序闭环与工程解耦）
+3. 最后看 [Agentic RecSys 2026 前沿综述](llm4rec/Agentic_RecSys_2026.md) 与 [2026 H2 前沿速查](llm4rec/Frontier_2026H2_Digest.md)（明确 Agent 什么时候该上、什么时候不该上）
+
 ### 如果你关注多场景推荐
 
 读：OneLoc（地理场景）→ OneMall（电商多场景）→ OneSug（查询推荐）→ OneSearch（搜索）
@@ -270,6 +303,11 @@ RankMixer（抖音）的 Scaling：
 
 ## 延伸阅读
 
+- [Agent 重写推荐系统：8 个新能力，3 个不该上的地方（知乎，2026.11）](https://zhuanlan.zhihu.com/p/2107502765559830027)
+- [Karpathy 的 autoresearch 搬进搜广推：交付对齐实践（知乎，2026.11）](https://zhuanlan.zhihu.com/p/2105022662309312301) · [AlgoPilot 开源仓库](https://github.com/guoxun/AlgoPilot)
+- [生成式推荐进入「运营期」：大厂搜广推前沿盘点（知乎，2026.11）](https://zhuanlan.zhihu.com/p/2102536653587886290)
+- [淘宝 HiRank 深度解读（知乎，2026.11）](https://zhuanlan.zhihu.com/p/2100189026141655508)
+- [RecSys 2026 收官盘点（公众号，2026.10）](https://mp.weixin.qq.com/s/66JmfVhu7dQq60SnKLc0SA)
 - [2025年生成式推荐论文一览（知乎）](https://zhuanlan.zhihu.com/p/1983522398591554332)
 - [生成式推荐 Survey（recsys-frontier）](https://www.recsys-frontier.com/article/generative-recommendation-survey) — 详细梳理从 TIGER 到 OneRec 的完整发展脉络
 - [快手 AAAI 2026 论文集锦](https://juejin.cn/post/7594047593967452198) — 含 One系列相关工作全列表
